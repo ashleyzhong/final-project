@@ -1,0 +1,65 @@
+digraph CampusFlow {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        nodesep=0.35,
+        ranksep=0.45,
+        margin=0.15,
+        splines=ortho
+    ];
+
+    node [
+        fontname="Arial",
+        fontsize=12,
+        color="#222222",
+        penwidth=1.4,
+        style="rounded,filled",
+        fillcolor="#F4F4F4",
+        fontcolor="#111111",
+        margin="0.12,0.08"
+    ];
+
+    edge [
+        color="#222222",
+        penwidth=1.2,
+        arrowsize=0.7,
+        fontname="Arial",
+        fontsize=11,
+        fontcolor="#111111"
+    ];
+
+    Start [label="Start", shape=oval, fillcolor="#FFFFFF"];
+    Input [label="Enter shuttle stop\ndata", shape=parallelogram];
+    Valid [label="Is the input\nvalid?", shape=diamond, width=1.7, height=0.9, fillcolor="#FFFFFF"];
+    Error [label="Display error\nmessage", shape=parallelogram];
+    Convert [label="Convert text to a list\nof (stop, crowd) tuples", shape=box];
+    BeginSort [label="Call merge_sort(list)", shape=box];
+    Base [label="Does the current\nlist have 0 or 1 item?", shape=diamond, width=2.0, height=0.95, fillcolor="#FFFFFF"];
+    Return [label="Return the current\nlist", shape=box];
+    Split [label="Split the list into\nleft and right halves", shape=box];
+    SortLeft [label="Recursively sort the\nleft half", shape=box];
+    SortRight [label="Recursively sort the\nright half", shape=box];
+    Merge [label="Compare front items and\nmerge in descending order", shape=box];
+    Record [label="Record the sorting\nstep for the simulation", shape=box];
+    Replay [label="Replay recorded steps\nin the interface", shape=box];
+    Output [label="Display final ranking\nand recommendation", shape=parallelogram];
+    End [label="End", shape=oval, fillcolor="#FFFFFF"];
+
+    Start -> Input;
+    Input -> Valid;
+    Valid -> Error [label="No", minlen=1];
+    Error -> Input;
+    Valid -> Convert [label="Yes", minlen=1];
+    Convert -> BeginSort;
+    BeginSort -> Base;
+    Base -> Return [label="Yes", minlen=1];
+    Base -> Split [label="No", minlen=1];
+    Split -> SortLeft;
+    SortLeft -> SortRight;
+    SortRight -> Merge;
+    Merge -> Record;
+    Record -> Return;
+    Return -> Replay;
+    Replay -> Output;
+    Output -> End;
+}
