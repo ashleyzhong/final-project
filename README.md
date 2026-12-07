@@ -16,21 +16,36 @@ Merge Sort fits this problem because its split and merge stages are easy to visu
 
 ## Demo
 
-> **Draft visuals:** The following images are prototype mockups based on the sample data. They are included as rough visual placeholders for the repository and can be replaced later with screenshots from the polished app.
+The images below are rendered directly from the application's generated HTML and simulation outputs in an offline browser, rather than screenshots of the live Gradio interface. They illustrate the actual algorithm states and output values.
 
 **Initial state**
 
-![Initial interface mockup](screenshots/initial.png)
+![Original input order](screenshots/initial.png)
 
 **Comparison stage**
 
-![Comparison mockup](screenshots/simulation.png)
+![Two front items highlighted for comparison](screenshots/simulation.png)
+
+**Placement stage**
+
+![Selected stop moves into its next position](screenshots/movement.png)
 
 **Completed ranking**
 
-![Expected ranking mockup](screenshots/result.png)
+![Final descending ranking and recommendation](screenshots/result.png)
 
-The application keeps the full list visible as items move. Blue identifies waiting entries or the left half, purple identifies the right half, orange identifies the two items being compared, and green identifies a placed item or sorted group. Text labels accompany colors. The speed slider controls the interval between recorded steps. The final table shows the ranked stops and the recommendation, including tied highest counts when applicable.
+The visualization uses thick vertical bars on a shared zero baseline. Height represents crowd count; horizontal position represents current ordering. Each step identifies the active range, shows a descriptive phase label and updates a progress bar. When a stop changes position, its tile is designed to slide horizontally to the new position. The speed slider controls the delay between frames.
+
+| Colour | Meaning |
+|---|---|
+| Muted blue-grey | Waiting / not currently active |
+| Pastel blue | Left half during a split (lighter blue also marks active items) |
+| Lavender | Right half during a split |
+| Pastel yellow | Two stops being compared |
+| Pastel pink | Selected stop being placed |
+| Mint green | Placed in the current merge or sorted within a smaller group |
+
+Only the final completed frame indicates that the entire dataset is sorted. Text labels reinforce the colours so they are not the only way to understand a step. The final table shows the ranked stops and the recommendation, including tied highest counts when applicable.
 
 ## Problem Breakdown & Computational Thinking
 
@@ -48,7 +63,7 @@ The same split operation is repeated at each level of recursion. During merging,
 
 ### Abstraction
 
-The visualization focuses on stop names, crowd counts, positions, active groups and comparisons. It excludes real-time route data, vehicle capacity, driver schedules, memory addresses and the internal call stack. Keeping all stops visible helps the user understand how the ordering changes, while highlighting the currently processed portion of the list.
+The visualization focuses on stop names, crowd counts, positions, active groups, comparisons and placements. Rounded vertical bars, pastel state colours and text labels show the active portion of the list without hiding other stops. It excludes real-time route data, vehicle capacity, driver schedules, memory addresses and the internal call stack. Keeping all stops visible helps the user understand how the ordering changes, while highlighting the currently processed portion of the list.
 
 ### Algorithm Design
 
@@ -58,7 +73,7 @@ The visualization focuses on stop names, crowd counts, positions, active groups 
 
 ![CampusFlow application and recursive Merge Sort flowchart](docs/flowchart.png)
 
-The diamonds represent decisions, the parallelograms represent input/output, the rounded rectangles represent processing steps, and the ovals mark the start and end. The image is intentionally monochrome and title-free so it can be inserted directly into a document. Editable Graphviz source and SVG files are included in `docs/`.
+The diamonds represent decisions, the parallelograms represent input/output, the rectangles represent processing steps, and the ovals mark the start and end. The image is intentionally monochrome and title-free so it can be inserted directly into a document. Editable Graphviz source and SVG files are included in `docs/`.
 
 ## Steps to Run
 
@@ -106,7 +121,7 @@ Run the automated suite from the project root:
 python test_app.py
 ```
 
-Testing was completed in the AI-assisted development environment using Python 3.13.5 and Gradio 6.5.1. The detailed output is saved in [docs/test-results.txt](docs/test-results.txt). This testing verifies the algorithm, input validation and simulation output logic, even though the live browser interface was not opened directly in that environment.
+Testing was completed in the AI-assisted development environment using Python 3.13.5 and Gradio 6.5.1. The detailed output is saved in [docs/test-results.txt](docs/test-results.txt). The suite was rerun on the vertical visualization version. The local Gradio server also returned HTTP 200. The environment blocked live browser navigation, so button interactions and animation playback have not been verified end-to-end.
 
 | Test | Expected | Actual |
 |---|---|---|
@@ -123,9 +138,9 @@ Testing was completed in the AI-assisted development environment using Python 3.
 | Joint highest count | Tie is identified in recommendation | Pass |
 | Randomized data, lengths 0–20 | Match reference descending sort | Pass: all 21 randomized lists |
 
-**Verification summary:** The core sorting algorithm, error handling, tie handling, recommendation logic and frame-by-frame simulation output were all verified successfully. The included mockup images show the intended interface states, and the actual deployment link can be inserted later once the app is hosted.
+**Verification summary:** The core sorting algorithm, error handling, tie handling, recommendation logic and frame-by-frame simulation output were all verified successfully. The included images were rendered from the actual generated chart HTML and output data. They are offline output evidence, not screenshots of the live Gradio page. Live interface interaction and deployment remain unverified.
 
-![Illustrative validation state](screenshots/error.png)
+![Rendered validation output](screenshots/error.png)
 
 ## Limitations
 
@@ -137,7 +152,7 @@ This is an educational simulation rather than a real dispatch system. Crowd esti
 
 **Course:** CISC 121
 
-**AI assistance:** OpenAI ChatGPT assisted with problem selection, computational thinking, the Python implementation, interface design, test creation and execution in its development environment, flowchart generation, illustrative mockups and drafting this README. AI-generated code and documentation should be reviewed and understood before submission. [Describe your own review, modifications, local tests, screenshots and deployment after completing them.]
+**AI assistance:** OpenAI ChatGPT assisted with problem selection, computational thinking, the Python implementation, interface design, test creation and execution in its development environment, flowchart generation, offline rendering of application output and drafting this README. AI-generated code and documentation should be reviewed and understood before submission. [Describe your own review, design direction, modifications and deployment after completing them.]
 
 **AI conversation:** [Insert share link if required by course instructions.]
 
