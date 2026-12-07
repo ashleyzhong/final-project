@@ -1,4 +1,4 @@
-# CampusFlow — Shuttle Stop Crowd Ranking
+# CampusFlow: Shuttle Stop Crowd Ranking
 
 **CISC 121 | Merge Sort | Python + Gradio**
 
