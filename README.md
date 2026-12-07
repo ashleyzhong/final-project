@@ -148,13 +148,11 @@ This is an educational simulation rather than a real dispatch system. Crowd esti
 
 ## Author & AI Acknowledgment
 
-**Author:** [Enter your name]
+**Author:** Ashley Zhong
 
 **Course:** CISC 121
 
 **AI assistance:** OpenAI ChatGPT assisted with problem selection, computational thinking, the Python implementation, interface design, test creation and execution in its development environment, flowchart generation, offline rendering of application output and drafting this README. AI-generated code and documentation should be reviewed and understood before submission. [Describe your own review, design direction, modifications and deployment after completing them.]
-
-**AI conversation:** [Insert share link if required by course instructions.]
 
 **References and further reading:**
 
