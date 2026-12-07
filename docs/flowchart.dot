@@ -1,4 +1,4 @@
-digraph CampusFlow {
+/digraph CampusFlow {
     graph [
         rankdir=TB,
         bgcolor="white",
